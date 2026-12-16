@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지 - 한주원의 웹사이트</title>
+    <!-- 깔끔하고 세련된 한글/영문 폰트 불러오기 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* 전체 페이지 초기화 및 기본 배경 설정 (기존 페이지들과 동일한 테마) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f4f7fa;
+            color: #1f2b59;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* 상단 하늘색 그라데이션 및 물결 장식 배경 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 48vh;
+            background: linear-gradient(135deg, #bfe0f5 0%, #6ba5dc 60%, #4a89c8 100%);
+            border-bottom-left-radius: 50% 12%;
+            border-bottom-right-radius: 50% 12%;
+            z-index: -2;
+        }
+
+        /* 배경 은은한 대형 영문 워터마크 */
+        body::after {
+            content: "MY PAGE";
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: clamp(3.5rem, 11vw, 8.5rem);
+            color: rgba(31, 43, 89, 0.04);
+            position: fixed;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            z-index: -1;
+            pointer-events: none;
+            letter-spacing: 0.05em;
+        }
+
+        /* 메인 카드 컨테이너 */
+        .page-wrapper {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 2px solid #ffffff;
+            border-radius: 28px;
+            padding: 52px 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 45px rgba(31, 43, 89, 0.12);
+            position: relative;
+            margin-top: 10px;
+            margin-bottom: 40px;
+        }
+
+        /* 시그니처 블루 라인 고래 일러스트 */
+        .whale-deco {
+            width: 82px;
+            height: 52px;
+            margin: 0 auto 14px auto;
+            display: block;
+            animation: floatWhale 3.5s ease-in-out infinite;
+        }
+
+        @keyframes floatWhale {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(-2deg); }
+        }
+
+        /* 환영 타이틀 (h1) */
+        h1 {
+            color: #1f2b59;
+            font-size: clamp(1.6rem, 4vw, 2.1rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            margin-bottom: 14px;
+            line-height: 1.35;
+            word-break: keep-all;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 44px;
+            height: 4px;
+            background: #4a89c8;
+            border-radius: 2px;
+            margin: 14px auto 0;
+        }
+
+        /* 로그인 완료 안내 문구 (p) */
+        p {
+            color: #55627c;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            margin-top: 18px;
+            margin-bottom: 34px;
+            font-weight: 500;
+            background-color: #f0f6fc;
+            border: 1px solid #d6e6f7;
+            padding: 14px 20px;
+            border-radius: 14px;
+        }
+
+        /* 로그아웃 버튼 스타일 링크 (a) */
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            background: #1f2b59;
+            color: #ffffff;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            box-shadow: 0 8px 20px rgba(31, 43, 89, 0.22);
+            transition: all 0.25s ease;
+        }
+
+        a:hover {
+            background: #32468a;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(31, 43, 89, 0.28);
+        }
+
+        a:active {
+            transform: translateY(0);
+        }
+
+        /* 하단 딥 네이비 물결 푸터 */
+        .bottom-wave {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 28px;
+            background: #1f2b59;
+            z-index: -1;
+        }
+
+        .bottom-wave::before {
+            content: "";
+            position: absolute;
+            top: -16px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: radial-gradient(circle at 20px 20px, #1f2b59 20px, transparent 21px);
+            background-size: 40px 20px;
+        }
+
+        /* 모바일 반응형 여백 조정 */
+        @media (max-width: 480px) {
+            .page-wrapper {
+                padding: 40px 24px;
+            }
+            a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <!-- 시그니처 블루 라인 고래 일러스트 -->
+        <svg class="whale-deco" viewBox="0 0 120 75" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 45C22 28 38 18 62 18C84 18 98 29 98 43C98 52 88 58 72 58H38C28 58 22 52 22 45Z" stroke="#1f2b59" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 44C14 43 8 36 6 29C12 31 16 35 18 39C19 34 23 29 28 28C26 34 24 39 22 44Z" stroke="#1f2b59" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M35 49C48 53 72 53 93 48" stroke="#4a89c8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="84" cy="40" r="2.2" fill="#1f2b59"/>
+            <path d="M64 13C64 8 59 5 55 7" stroke="#4a89c8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M68 13C69 7 74 5 78 8" stroke="#4a89c8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="98" cy="18" r="2.5" stroke="#4a89c8" stroke-width="1.8"/>
+            <circle cx="106" cy="25" r="1.5" fill="#4a89c8"/>
+        </svg>
+
+        <!-- 기존 HTML 구조 및 템플릿 변수 유지 -->
+        <h1>{{ name }}님 환영합니다!</h1>
+
+        <p>
+            로그인이 정상적으로 완료되었습니다.
+        </p>
+
+        <a href="/logout">
+            로그아웃
+        </a>
+    </div>
+
+    <!-- 하단 물결 푸터 장식 -->
+    <div class="bottom-wave"></div>
+
+</body>
+
+</html>
