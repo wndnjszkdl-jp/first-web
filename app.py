@@ -5,8 +5,6 @@ import os
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
-
-
 # DB 연결
 def get_db():
     conn = sqlite3.connect("users.db")
